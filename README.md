@@ -74,6 +74,9 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
 *Why: Python is a generic programming language also used in data science.*
 *You'll install it in an isolated virtual environment that is used in either IDE.*
 
+- If you have a working version of Python, you can run  
+  `pip install numpy pandas matplotlib jupyter`  
+  and skip steps 3a+3b.
 - <mark>Step 3a</mark>: remove old python versions:
   - If not needed for other work, ask [claude.ai](https://claude.ai/): 
     *give me step by step instructions to find and remove all python installations and environments on my OS for a clean slate.*
