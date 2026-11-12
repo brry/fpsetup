@@ -161,8 +161,7 @@ message("NOTE: Python interpreter for scoring task set to: ", python_path)
 # 6: scoring keybinding ----
 
 k_path <- file.path(dirname(g_path), "keybindings.json")
-mod_key <- if(Sys.info()[["sysname"]] == "Darwin") "cmd" else "ctrl"
-k_new <- list(key     = paste0(mod_key, "+shift+y"),
+k_new <- list(key     = "alt+s",
               command = "workbench.action.tasks.runTask",
               args    = "score")
 k_old <- if(file.exists(k_path)) jsonlite::read_json(k_path) else list()
@@ -171,7 +170,7 @@ k_exists <- any(sapply(k_old, function(x) identical(x$args, "score")))
 if(!k_exists){
   k_final <- c(k_old, list(k_new))
   jsonlite::write_json(k_final, k_path, pretty=TRUE, auto_unbox=TRUE)
-  message("NOTE: score keybinding (", mod_key, "+shift+y) added to ",k_path,".")
+  message("NOTE: score keybinding (ALT + S) added to ",k_path,".")
   } else 
   message("NOTE: score keybinding already present in ",k_path,".")
 message("NOTE: if you want to change the keybinding, do so in step 4d.")

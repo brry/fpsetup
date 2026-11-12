@@ -37,7 +37,7 @@ cat("Version: 1.0\n\nRestoreWorkspace: No\nSaveWorkspace: No\nEncoding: UTF-8",
 remotes::install_github("brry/rskey")
 rskey::setKeyboardBindings()
 
-# Scoring defaults to CTRL/CMD + SHIFT + Y. To change it, go to
+# Scoring defaults to ALT + S. If you wanted to change it, go to
 # RStudio - Tools - Modify Keyboard Shortcurts
 # Filter (search) for "score", click on the field and change it
 # (potentially restart Rstudio)

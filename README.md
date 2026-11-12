@@ -111,7 +111,7 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
 | Toggle Line Comment  *and*<br>Toggle Block Comment | `CTRL` + `SHIFT` + `C` |
 | Delete Line | `CTRL` + `D` |
 | Duplicate Selection | `CTRL` + `SHIFT` + `D` |
-| Tasks: Run Task (from step 4b) | change if wanted, e.g to `ALT` + `S` |
+| Tasks: Run Task score (from step 4b) | change if wanted |
 
 - <mark>Step 4e</mark>: *note on MacOS*: re-open last workspace after closing:
   - Close VScode with `CMD` + `Q` instead of the red X to preserve the opened session.
