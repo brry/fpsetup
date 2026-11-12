@@ -1,7 +1,7 @@
 # This script checks whether running Python code works in VScode.
 
 # Run this file by clicking the play triangle in the topright.
-# After step 4d, you could run it with CMD/CTRL + SHIFT + S (or whatever you chose).
+# Then scroll down and try the REPL mode.
 
 import sys
 
@@ -35,6 +35,7 @@ import pandas
 import matplotlib
 print("Running Python code works! Run the REPL demo below, then continue in step 4d :)")
 
+
 # About the REPL (Read-Eval-Print Loop), see also the video demo in lesson i.1.:
 # REPL helps you build up an analysis step by step and inspect results as you go,
 # no need to always run the whole file.
@@ -51,6 +52,7 @@ steps = [4200, 8100, 6500]
 sum(steps) / len(steps)
 # Run the full line above (SHIFT / CTRL + ENTER while the cursor is on that line)
 # to see the average 6266.6
+# The cursor does not need to be at the end of the line to send it :)
 
 # Mark the following three lines (SHIFT + ARROW_DOWN) and run them
 steps.append(9700)

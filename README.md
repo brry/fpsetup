@@ -149,7 +149,6 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
     - Go to Safari -> Settings -> General and uncheck "Open safe files after downloading"
 - <mark>Step 6b</mark>: install + configure scoring package:
   - In RStudio, open *`fpsetup/6b_setup_scoring.R`* and run it as instructed inside.
-- Referenced <mark>Step 6d</mark> (close the Python REPL): moved to *`4c_check_python_vscode.py`*.
 
 
 #### Misc
