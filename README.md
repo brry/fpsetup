@@ -93,6 +93,7 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
 - <mark>Step 4a</mark>: install VScode:
   - Install [VScode](https://code.visualstudio.com/Download) and open it.
   - Add it to the taskbar/dock if wanted.
+  - *Do not open or run any `.py` file yet! VScode would auto-pick a (wrong) Python interpreter (set in step 4b).*
   - Open the Explorer Tab with `CTRL` + `SHIFT` + `E`, open the main course folder from step 2a.
   - When prompted, click "trust".
   - *(To signify you should be in the main course folder in VScode, `fpsetup/` is prepended to the script names from now on)*

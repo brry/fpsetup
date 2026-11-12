@@ -15,7 +15,12 @@ if ".venv" not in sys.prefix:
 ERROR: VS Code is not using the .venv interpreter!
   Currently selected: {sys.executable}
   If you skipped step 3b, change line 13 to      if false:    and re-run this file.
-  Fix it:
+  Quick fix:
+    1. press CTRL/CMD + SHIFT + P
+    2. search "Python: Clear Workspace Interpreter Setting", run it
+    3. press CTRL/CMD + SHIFT + P again, search "Developer: Reload Window", run it
+    4. re-run this file
+  If that did not help, set the interpreter manually:
     1. press CTRL/CMD + SHIFT + P
     2. Search "Python: Select Interpreter"
     3. Choose the one with .venv, if listed, else:
