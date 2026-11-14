@@ -50,7 +50,8 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
 
 - <mark>Step 2a</mark>: create a course folder:
   - In a sensible (easy to reach) location on your computer, create a folder for this course.
-  - Use a short expressive name without spaces! (e.g. `FundamentalsProgramming`)
+  - Use a short expressive name without spaces! (e.g. `C:/HPI/FunProg`).
+    The path will be printed in the Python exercises a lot, so short is good!
   - This will over time contain the folders *`fpsetup`* and *`FP26`*, along with the 
     exercise folders *`FP_P11_Syntax`*, *`FP_P12_DataTypes`* etc, *`FP_R12_Syntax`*, *`FP_R13_Help`* etc.
   - You do not need your OS file explorer anymore - use the file panel in your IDE!
