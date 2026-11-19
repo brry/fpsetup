@@ -130,8 +130,8 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
 
 - <mark>Step 5</mark>: render Quarto markdown scripts as instructed inside:
   - In **VScode**, open *`fpsetup/5a_quarto_vscode.qmd`*
-  - In **RStudio**, open *`fpsetup/5b_quarto_rstudio.qmd`*
-  - In **RStudio**, open *`fpsetup/5c_quarto_python_rstudio.qmd`*
+  - In **RStudio**, open *`5b_quarto_rstudio.qmd`*
+  - In **RStudio**, open *`5c_quarto_python_rstudio.qmd`*
 
 
 #### Exercises
@@ -149,7 +149,7 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
   - *Only for MacOS in the Safari browser, to disable automatic unzipping:*
     - Go to Safari -> Settings -> General and uncheck "Open safe files after downloading"
 - <mark>Step 6b</mark>: install + configure scoring package:
-  - In RStudio, open *`fpsetup/6b_setup_scoring.R`* and run it as instructed inside.
+  - In RStudio, open *`6b_setup_scoring.R`* and run it as instructed inside.
 - <mark>Step 6c</mark>: *note for later*: working on exercises:
   - The setup used the main course folder (VScode) and the `fpsetup` project (RStudio).
   - For the exercises, switch to the dedicated folders:
