@@ -1,4 +1,4 @@
-# this script should be in your main exercise folder
+# this script should be in your ex_py folder
 # run it with VScode execin setting: execute in file dir
 # (this is set for you in fpsetup step 4b)
 

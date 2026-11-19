@@ -52,8 +52,8 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
   - In a sensible (easy to reach) location on your computer, create a folder for this course.
   - Use a short expressive name without spaces! (e.g. `C:/HPI/FunProg`).
     The path will be printed in the Python exercises a lot, so short is good!
-  - This will over time contain the folders *`fpsetup`* and *`FP26`*, the 
-    exercise folders *ex_py* and *`and ex_r`*, along with other course material you want to save.
+  - This will over time contain the folders *`fpsetup`* and *`FP26`*, the
+    exercise folders *`ex_py`* and *`ex_r`*, along with other course material you want to save.
   - You do not need your OS file explorer anymore - use the file panel in your IDE!
 - <mark>Step 2b</mark>: install git for version control:
   - Install [git](https://brry.github.io/course/git.html), including the SSH key setup.  
@@ -150,6 +150,18 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
     - Go to Safari -> Settings -> General and uncheck "Open safe files after downloading"
 - <mark>Step 6b</mark>: install + configure scoring package:
   - In RStudio, open *`fpsetup/6b_setup_scoring.R`* and run it as instructed inside.
+- <mark>Step 6c</mark>: *note for later*: working on exercises:
+  - The setup used the main course folder (VScode) and the `fpsetup` project (RStudio).
+  - For the exercises, switch to the dedicated folders:
+    - **Python**: in VScode, open the folder *`FunProg/ex_py`* (File -> Open Folder).\
+      Download exercise zip files there.\
+      Run *`unzip_exercises.py`* to unzip them.\
+      Open exercise scripts and score with `ALT` + `S`.
+    - **R**: in RStudio, open the project *`FunProg/ex_r/ex_r.Rproj`*
+      (top right project menu -> Open Project).\
+      Download exercise zip files there.\
+      Run *`codeoceanR::unzip_exes()`* to unzip them.\
+      Open exercise scripts and score with `ALT` + `S`.
 
 
 #### Misc

@@ -25,12 +25,13 @@ remotes::install_github("openHPI/codeoceanR")
 browseURL("https://github.com/openHPI/codeoceanR#issues")
 
 
-# 4: create Rproject file for R exercises:
+# 4: create Rproject file in the R exercise folder:
 if(basename(getwd()) != "fpsetup") stop(
   "Please run this script from your main_course_folder/fpsetup/.\n->",
   "Make sure you're in the fpsetup project from step 2d.")
+dir.create("../ex_r", showWarnings=FALSE)
 cat("Version: 1.0\n\nRestoreWorkspace: No\nSaveWorkspace: No\nEncoding: UTF-8", 
-	file="../00_FP_exercices.Rproj", sep="")
+	file="../ex_r/ex_r.Rproj", sep="")
 
 
 # 5: set keyboard shortcut in Rstudio:
@@ -44,5 +45,8 @@ rskey::setKeyboardBindings()
 
 # for more info if wanted, see
 browseURL("https://github.com/brry/rskey#rskey")
+
+# For the exercises later (not now), open the folder FunProg/ex_py in VScode
+# and the project FunProg/ex_r/ex_r.Rproj in RStudio (see README step 6c).
 
 # You're almost done! Continue with step 7a.

@@ -113,15 +113,15 @@ message("NOTE: crash reporter disabled in argv.json")
 
 # 3: local settings ----
 
-if(!dir.exists("../.vscode")) dir.create("../.vscode")
-l_path <- "../.vscode/settings.json"
+if(!dir.exists("../ex_py/.vscode")) dir.create("../ex_py/.vscode", recursive=TRUE)
+l_path <- "../ex_py/.vscode/settings.json"
 l_path <- berryFunctions::normalizePathCP(l_path)
 l_final <- if(file.exists(l_path)) jsonlite::read_json(l_path) else list()
 # write workspace-level Python interpreter path (in addition to the global one):
 l_final[["python.defaultInterpreterPath"]] <- python_path
 # scoring reads files from disk, so save all before the score task runs.
 # Set locally (overrides global) so the student's global settings stay untouched.
-# Scoring via .vscode/tasks.json only works in course folder anyways.
+# Scoring via ex_py/.vscode/tasks.json only works in the ex_py folder anyways.
 l_final[["files.saveBeforeRun"]] <- "always"
 jsonlite::write_json(l_final, l_path, pretty=TRUE, auto_unbox=TRUE)
 message("NOTE: local settings in: ", dirname(l_path))
@@ -143,10 +143,10 @@ if(!any(grepl("repos", existing_lines))) {
 
 # 5: scoring files ----
 
-# copy exercise scoring files to the main course folder:
-t_path <- "../.vscode/tasks.json"
-file.copy("unzip_exercises.py", "../unzip_exercises.py")
-file.copy("key_score.py",   "../key_score.py")
+# copy exercise scoring files to the Python exercise folder:
+t_path <- "../ex_py/.vscode/tasks.json"
+file.copy("unzip_exercises.py", "../ex_py/unzip_exercises.py", overwrite=TRUE)
+file.copy("key_score.py",   "../ex_py/key_score.py", overwrite=TRUE)
 file.copy("tasks.json",     t_path)
 # Note: in .vscode/tasks.json, set "clear": false to see previous scoring runs in the dedicated terminal
 message("NOTE: exercise scoring files copied successfully.")
