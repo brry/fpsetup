@@ -1,4 +1,7 @@
 # Render folder_structure.txt as a png (edit the txt, rerun this script)
+# This script was completely written by claude Sonnet 5.5 in Posit Assistant.
+# It took several iterations, so it may not be clean code, but it works.
+
 library(ggplot2)
 
 infile  <- "folder_structure.txt"
@@ -116,4 +119,3 @@ p <- ggplot(d) +
         plot.margin = margin(0, 0, 0, 0))
 
 ggsave(outfile, p, width = xmax + 0.2, height = row_in * (-min(d$y) + 0.4), dpi = 200)
-# berryFunctions::openFile(outfile)
