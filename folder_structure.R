@@ -91,11 +91,22 @@ p <- ggplot(d) +
   geom_segment(data = kids, aes(x = px, xend = x - 0.03, y = y, yend = y),
                colour = "grey70") +
   # Boxes are drawn separately so they extend behind underscores
-  geom_rect(aes(xmin = x - 0.05, xmax = x + nchar(label) * char_in + 0.05,
+  geom_rect(data = d[d$type != "more", ],
+            aes(xmin = x - 0.05, xmax = x + nchar(label) * char_in + 0.05,
                 ymin = y - 0.47, ymax = y + 0.47, fill = type), show.legend = FALSE) +
-  geom_text(aes(x = x, y = y + 0.07, label = label,
+  geom_text(data = d[d$type != "more", ],
+            aes(x = x, y = y + 0.07, label = label,
                 fontface = ifelse(is_dir, "bold", "plain")),
             hjust = 0, colour = "grey10", family = "mono", size = fsize) +
+  # "etc" as plain grey italic text, no box
+  geom_text(data = d[d$type == "more", ], aes(x = x, y = y + 0.07, label = label),
+            hjust = 0, colour = "grey40", fontface = "italic", family = "mono",
+            size = fsize) +
+  # "(continued)" next to the repeated root box
+  geom_text(data = d[d$depth == 0 & d$col > 1, ],
+            aes(x = x + nchar(label) * char_in + 0.15, y = y + 0.07),
+            label = "(continued)", hjust = 0, colour = "grey40",
+            fontface = "italic", family = "mono", size = fsize) +
   scale_fill_manual(values = cols) +
   # x units are inches: panel fills the whole png (no plot margin)
   coord_cartesian(xlim = c(-0.1, xmax + 0.1),
