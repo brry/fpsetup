@@ -62,11 +62,12 @@ col_off <- c(0, cumsum(col_w + gap))[seq_along(col_w)] + indent
 d$x     <- d$depth * indent - indent + col_off[d$col]
 d$px    <- d$x - indent + 0.1
 
-# Root box on top, vertical spine per column (extra columns hang off a horizontal bar)
-root_w <- nchar(root) * char_in
+# Root box repeated at the top of every column, with a vertical spine below it
+ncols <- max(d$col)
 d <- rbind(
-  data.frame(path = root, is_dir = TRUE, col = 1L, parent = NA, label = root, depth = 0,
-             y = -1, ext = "folder", type = "folder", x = 0, px = NA),
+  data.frame(path = root, is_dir = TRUE, col = seq_len(ncols), parent = NA, label = root,
+             depth = 0, y = -1, ext = "folder", type = "folder",
+             x = col_off - indent, px = NA),
   transform(d, type = as.character(type))
 )
 d$type <- factor(d$type, c("folder", "py", "r", "rproj", "qmd", "sh", "png", "other", "more"))
@@ -74,9 +75,6 @@ kids <- d[!is.na(d$parent), ]
 vert <- aggregate(y ~ parent + px + col, kids, min)
 vert$ymax <- vert$y
 vert$ytop <- d$y[match(vert$parent, d$path)] - 0.4
-is_root <- vert$parent == root
-vert$ytop[is_root] <- ifelse(vert$col[is_root] == 1, -1.4, -1)
-bar <- data.frame(x = root_w + 0.05, xend = col_off[-1] - indent + 0.1, y = -1)
 
 # Light fills + near-black text for contrast
 cols <- c(folder = "#FFD66B", py = "#A9D1F7", r = "#BFD0FF", rproj = "#D9E2F2",
@@ -88,7 +86,6 @@ xmax <- max(d$x + nchar(d$label) * char_in) + 0.1
 row_in <- 0.27
 
 p <- ggplot(d) +
-  geom_segment(data = bar, aes(x = x, xend = xend, y = y, yend = y), colour = "grey70") +
   geom_segment(data = vert, aes(x = px, xend = px, y = ytop, yend = ymax),
                colour = "grey70") +
   geom_segment(data = kids, aes(x = px, xend = x - 0.03, y = y, yend = y),
