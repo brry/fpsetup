@@ -52,8 +52,8 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
   - In a sensible (easy to reach) location on your computer, create a folder for this course.
   - Use a short expressive name without spaces! (e.g. `C:/HPI/FunProg`).
     The path will be printed in the Python exercises a lot, so short is good!
-  - This will over time contain the folders *`fpsetup`* and *`FP26`*, along with the 
-    exercise folders *`FP_P11_Syntax`*, *`FP_P12_DataTypes`* etc, *`FP_R12_Syntax`*, *`FP_R13_Help`* etc.
+  - This will over time contain the folders *`fpsetup`* and *`FP26`*, the 
+    exercise folders *ex_py* and *`and ex_r`*, along with other course material you want to save.
   - You do not need your OS file explorer anymore - use the file panel in your IDE!
 - <mark>Step 2b</mark>: install git for version control:
   - Install [git](https://brry.github.io/course/git.html), including the SSH key setup.  
