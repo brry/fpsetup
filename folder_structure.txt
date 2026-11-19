@@ -6,6 +6,15 @@ FP26/FP26.Rproj
 FP26/index.qmd
 etc
 
+ex_r/ex_r.Rproj
+ex_r/FP_R00_Exercises/
+ex_r/FP_R12_Syntax/r12_Syntax1.R
+ex_r/FP_R12_Syntax/etc
+ex_r/FP_R13_Help/
+etc
+
+---- 
+
 ex_py/key_score.py
 ex_py/unzip_exercises.py
 ex_py/.vscode/setings.json
@@ -15,11 +24,4 @@ ex_py/FP_P11_Syntax/p11_Syntax1.py
 ex_py/FP_P11_Syntax/p11_Syntax2.py
 ex_py/FP_P11_Syntax/etc
 ex_py/FP_P12_DataTypes/
-etc
-
-ex_r/ex_r.Rproj
-ex_r/FP_R00_Exercises/
-ex_r/FP_R12_Syntax/r12_Syntax1.R
-ex_r/FP_R12_Syntax/etc
-ex_r/FP_R13_Help/
 etc

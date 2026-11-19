@@ -7,14 +7,19 @@ root    <- "FunProg"
 
 lines <- trimws(readLines(infile))
 lines <- lines[lines != ""]
-lines <- ifelse(lines == "etc", NA, lines)
+
+# Lines of dashes (---) separate columns
+is_sep <- grepl("^-+$", lines)
+column <- (cumsum(is_sep) + 1)[!is_sep]
+lines  <- lines[!is_sep]
 
 # Build the node table: one row per unique path; "etc" becomes a grey entry under its group
 nodes <- list()
 group <- NULL
-for (l in lines) {
-  if (is.na(l)) {
-    nodes[[length(nodes) + 1]] <- c(path = paste0(group, "/etc"), is_dir = FALSE)
+for (k in seq_along(lines)) {
+  l <- lines[k]
+  if (l == "etc") {
+    nodes[[length(nodes) + 1]] <- c(path = paste0(group, "/etc"), is_dir = FALSE, col = column[k])
     next
   }
   parts <- strsplit(sub("/$", "", l), "/")[[1]]
@@ -23,18 +28,21 @@ for (l in lines) {
   for (i in seq_along(parts)) {
     nodes[[length(nodes) + 1]] <- c(
       path = paste(parts[1:i], collapse = "/"),
-      is_dir = i < length(parts) || is_dir_leaf
+      is_dir = i < length(parts) || is_dir_leaf,
+      col = column[k]
     )
   }
 }
 d <- as.data.frame(do.call(rbind, nodes))
 d$is_dir <- d$is_dir == "TRUE"
+d$col    <- as.integer(d$col)
 d <- d[!duplicated(d$path), ]
-d <- rbind(data.frame(path = root, is_dir = TRUE), transform(d, path = paste0(root, "/", path)))
-d$parent <- ifelse(grepl("/", d$path), sub("/[^/]*$", "", d$path), NA)
+d$path   <- paste0(root, "/", d$path)
+d$parent <- sub("/[^/]*$", "", d$path)
 d$label  <- sub(".*/", "", d$path)
 d$depth  <- lengths(regmatches(d$path, gregexpr("/", d$path)))
-d$y      <- -seq_len(nrow(d))
+# Row within each column; row 1 is the root row
+d$y      <- -(ave(seq_len(nrow(d)), d$col, FUN = seq_along) + 1)
 d$ext    <- ifelse(d$is_dir, "folder", tolower(tools::file_ext(d$label)))
 d$type <- ifelse(d$label == "etc", "more",
           ifelse(d$is_dir, "folder",
@@ -44,13 +52,31 @@ d$type <- factor(d$type, c("folder", "py", "r", "rproj", "qmd", "sh", "png", "ot
 # Elbow connectors: vertical from parent, horizontal to child
 indent <- 0.4   # inches per depth level
 fsize  <- 5     # label font size (mm)
-d$x    <- d$depth * indent
-d$px   <- d$x - indent + 0.1
-d$py <- d$y[match(d$parent, d$path)]
+gap    <- 0.3   # inches between columns
+# Approximate monospace char width in inches: 0.6 * font size (pt)
+char_in <- 0.6 * fsize * 2.845 / 72
+
+# Column x offsets from the widest label in each previous column
+col_w   <- tapply((d$depth - 1) * indent + nchar(d$label) * char_in + 0.1, d$col, max)
+col_off <- c(0, cumsum(col_w + gap))[seq_along(col_w)] + indent
+d$x     <- d$depth * indent - indent + col_off[d$col]
+d$px    <- d$x - indent + 0.1
+
+# Root box on top, vertical spine per column (extra columns hang off a horizontal bar)
+root_w <- nchar(root) * char_in
+d <- rbind(
+  data.frame(path = root, is_dir = TRUE, col = 1L, parent = NA, label = root, depth = 0,
+             y = -1, ext = "folder", type = "folder", x = 0, px = NA),
+  transform(d, type = as.character(type))
+)
+d$type <- factor(d$type, c("folder", "py", "r", "rproj", "qmd", "sh", "png", "other", "more"))
 kids <- d[!is.na(d$parent), ]
-vert <- aggregate(y ~ parent + px, kids, min)
+vert <- aggregate(y ~ parent + px + col, kids, min)
 vert$ymax <- vert$y
 vert$ytop <- d$y[match(vert$parent, d$path)] - 0.4
+is_root <- vert$parent == root
+vert$ytop[is_root] <- ifelse(vert$col[is_root] == 1, -1.4, -1)
+bar <- data.frame(x = root_w + 0.05, xend = col_off[-1] - indent + 0.1, y = -1)
 
 # Light fills + near-black text for contrast
 cols <- c(folder = "#FFD66B", py = "#A9D1F7", r = "#BFD0FF", rproj = "#D9E2F2",
@@ -58,12 +84,11 @@ cols <- c(folder = "#FFD66B", py = "#A9D1F7", r = "#BFD0FF", rproj = "#D9E2F2",
           more = "#F0F0F0")
 names(cols) <- c("folder", "py", "r", "rproj", "qmd", "sh", "png", "other", "more")
 
-# Approximate monospace char width in inches: 0.6 * font size (pt)
-char_in <- 0.6 * fsize * 2.845 / 72
 xmax <- max(d$x + nchar(d$label) * char_in) + 0.1
 row_in <- 0.27
 
 p <- ggplot(d) +
+  geom_segment(data = bar, aes(x = x, xend = xend, y = y, yend = y), colour = "grey70") +
   geom_segment(data = vert, aes(x = px, xend = px, y = ytop, yend = ymax),
                colour = "grey70") +
   geom_segment(data = kids, aes(x = px, xend = x - 0.03, y = y, yend = y),
@@ -82,5 +107,5 @@ p <- ggplot(d) +
   theme(plot.background = element_rect(fill = "white", colour = NA),
         plot.margin = margin(0, 0, 0, 0))
 
-ggsave(outfile, p, width = xmax + 0.2, height = row_in * (nrow(d) + 0.4), dpi = 200)
+ggsave(outfile, p, width = xmax + 0.2, height = row_in * (-min(d$y) + 0.4), dpi = 200)
 # berryFunctions::openFile(outfile)
