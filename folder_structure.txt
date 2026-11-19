@@ -17,7 +17,7 @@ etc
 
 ex_py/key_score.py
 ex_py/unzip_exercises.py
-ex_py/.vscode/setings.json
+ex_py/.vscode/settings.json
 ex_py/.vscode/tasks.json
 ex_py/FP_P00_Intro/
 ex_py/FP_P11_Syntax/p11_Syntax1.py
