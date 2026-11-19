@@ -178,6 +178,8 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
   - Note the current time and send the setup duration to Berry.
   - Also note issues you had, so common ones can be avoided with better instructions.
   - Suggest improvements to this guide if you have any :)
+- <mark>Step 7c</mark>: once you start exercises, your folder tree should look like this:
+![Folder structure](folder_structure.png)
 
 You made it through! 🎉\
 Now you're set up for the rest of the course - and beyond!
