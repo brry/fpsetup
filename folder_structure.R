@@ -43,24 +43,25 @@ d$type <- factor(d$type, c("folder", "py", "r", "rproj", "qmd", "sh", "png", "ot
 
 # Elbow connectors: vertical from parent, horizontal to child
 indent <- 0.4   # inches per depth level
-fsize  <- 6     # label font size (mm)
+fsize  <- 5     # label font size (mm)
 d$x    <- d$depth * indent
 d$px   <- d$x - indent + 0.1
 d$py <- d$y[match(d$parent, d$path)]
 kids <- d[!is.na(d$parent), ]
 vert <- aggregate(y ~ parent + px, kids, min)
 vert$ymax <- vert$y
-vert$ytop <- d$y[match(vert$parent, d$path)] - 0.35
+vert$ytop <- d$y[match(vert$parent, d$path)] - 0.4
 
-cols <- c(folder = "#E8A317", py = "#3776AB", r = "#276DC3", rproj = "#6C8EBF",
-          qmd = "#4F9D69", sh = "#6B7280", png = "#B565A7", other = "#6B7280",
-          more = "#9CA3AF")
+# Light fills + near-black text for contrast
+cols <- c(folder = "#FFD66B", py = "#A9D1F7", r = "#BFD0FF", rproj = "#D9E2F2",
+          qmd = "#B5E6C3", sh = "#E0E0E0", png = "#F1C6EA", other = "#E0E0E0",
+          more = "#F0F0F0")
 names(cols) <- c("folder", "py", "r", "rproj", "qmd", "sh", "png", "other", "more")
 
 # Approximate monospace char width in inches: 0.6 * font size (pt)
 char_in <- 0.6 * fsize * 2.845 / 72
 xmax <- max(d$x + nchar(d$label) * char_in) + 0.35
-row_in <- 0.40
+row_in <- 0.27
 
 p <- ggplot(d) +
   geom_segment(data = vert, aes(x = px, xend = px, y = ytop, yend = ymax),
@@ -69,14 +70,15 @@ p <- ggplot(d) +
                colour = "grey70") +
   geom_label(aes(x = x, y = y, label = label, fill = type,
                  fontface = ifelse(is_dir, "bold", "plain")),
-             hjust = 0, colour = "white", family = "mono", size = fsize,
-             label.size = 0, label.r = unit(0.25, "lines"),
-             label.padding = unit(0.25, "lines"), show.legend = FALSE) +
+             hjust = 0, text.colour = "grey10", border.colour = NA, family = "mono", size = fsize,
+             label.size = 0, label.r = unit(0.2, "lines"),
+             label.padding = unit(0.15, "lines"), show.legend = FALSE) +
   scale_fill_manual(values = cols) +
   scale_x_continuous(limits = c(0, xmax), expand = expansion(0)) +
-  scale_y_continuous(expand = expansion(add = 0.6)) +
+  scale_y_continuous(expand = expansion(add = 0.5)) +
   theme_void() +
   theme(plot.background = element_rect(fill = "white", colour = NA),
         plot.margin = margin(10, 10, 10, 10))
 
 ggsave(outfile, p, width = xmax + 0.2, height = row_in * (nrow(d) + 1.2) + 0.2, dpi = 200)
+berryFunctions::openFile(outfile)

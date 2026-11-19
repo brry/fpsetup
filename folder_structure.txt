@@ -1,29 +1,25 @@
 fpsetup/fpsetup.Rproj
-fpsetup/2d_install_Rpackages.R  
-fpsetup/3b_install_python_mac.sh
+fpsetup/2d_install_Rpackages.R
 etc
 
-FP26/FP26.Rproj  
+FP26/FP26.Rproj
 FP26/index.qmd
-FP26/index_files/figure-html/histograms-1.png  
-FP26/index_files/figure-html/plot_clim-1.png
-FP26/index_files/libs/
+etc
 
-ex_py/key_score.py 
+ex_py/key_score.py
 ex_py/unzip_exercises.py
+ex_py/.vscode/setings.json
+ex_py/.vscode/tasks.json
 ex_py/FP_P00_Intro/
 ex_py/FP_P11_Syntax/p11_Syntax1.py
 ex_py/FP_P11_Syntax/p11_Syntax2.py
-ex_py/FP_P11_Syntax/p11_Syntax3.py
-ex_py/FP_P11_Syntax/p11_Syntax4.py
+ex_py/FP_P11_Syntax/etc
 ex_py/FP_P12_DataTypes/
-ex_py/FP_P13_Functions/
 etc
 
-ex_r/ex_r.Rproj  
+ex_r/ex_r.Rproj
 ex_r/FP_R00_Exercises/
 ex_r/FP_R12_Syntax/r12_Syntax1.R
-ex_r/FP_R12_Syntax/r12_Syntax2.R
-ex_r/FP_R12_Syntax/r12_Syntax3.R
+ex_r/FP_R12_Syntax/etc
 ex_r/FP_R13_Help/
 etc
