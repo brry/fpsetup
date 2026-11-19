@@ -8,21 +8,21 @@ We want to
 - try two IDEs to find out what we like about each
 - have our exercises scored from within our IDEs (more in lesson i.3)
 
-so you have a lot of software to install.  
-It's a bit much at once (most students report needing 2-4 hours), but it will be worth it!  
+so you have a lot of software to install.\
+It's a bit much at once (most students report needing 2-4 hours), but it will be worth it!
 
-*Note: update __existing__ installations of the IDEs!*  
-*Tip: Mousewheel click or CTRL/CMD + click opens a __link in a new tab__.*  
-*On __Linux__? Usually follow the MacOS instructions.*  
-*Here for __R only__? Skip step 3 and 4.*  
+*Note: update __existing__ installations of the IDEs!*\
+*Tip: Mousewheel click or CTRL/CMD + click opens a __link in a new tab__.*\
+*On __Linux__? Usually follow the MacOS instructions.*\
+*Here for __R only__? Skip step 3 and 4.*\
 *Get __stuck__? I'll help in the first support and tutorial sessions :)*
 
-Any improvements to this guide are very welcome!  
+Any improvements to this guide are very welcome!\
 You'll receive bonus points for the [course grade](https://brry.github.io/course/grading.html#course-improvements).
 
 Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#quarto), [Exercises](#exercises), [Misc](#misc)
 
-- <mark>Step 0</mark>: improve this guide for future students:  
+- <mark>Step 0</mark>: improve this guide for future students:\
   - Write down the time you're starting the setup.
   - At the end, tell Berry how long the installation took you.
   - This will help future students to manage expectations.
@@ -50,20 +50,20 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
 
 - <mark>Step 2a</mark>: create a course folder:
   - In a sensible (easy to reach) location on your computer, create a folder for this course.
-  - Use a short expressive name without spaces! (e.g. `C:/HPI/FunProg`).
+  - Use a short expressive name without spaces! (e.g. *`C:/HPI/FunProg`*).
     The path will be printed in the Python exercises a lot, so short is good!
   - This will over time contain the folders *`fpsetup`* and *`FP26`*, the
     exercise folders *`ex_py`* and *`ex_r`*, along with other course material you want to save.
   - You do not need your OS file explorer anymore - use the file panel in your IDE!
 - <mark>Step 2b</mark>: install git for version control:
-  - Install [git](https://brry.github.io/course/git.html), including the SSH key setup.  
+  - Install [git](https://brry.github.io/course/git.html), including the SSH key setup.\
   - If you already have a personal GitHub account, use that :)
 - <mark>Step 2c</mark>: download this fpsetup repo:
-  - Follow the [use git](https://brry.github.io/course/git.html#use-git) 
-    section to download [these instructions](https://github.com/brry/fpsetup) 
-    into your main course folder from step 2a.
-  - Make sure the project in the RStudio top right shows "fpsetup"
-- <mark>Step 2d</mark>: install R packages:   
+  - Follow the [use git](https://brry.github.io/course/git.html#use-git)
+    section to download [these instructions](https://github.com/brry/fpsetup)
+    into your main course folder *`FunProg`* from step 2a.
+  - Make sure the project in the RStudio top right shows `fpsetup`.
+- <mark>Step 2d</mark>: install R packages:\
   - In the now opened RStudio instance with `fpsetup` in the top right,
   - use the Files pane (bottom right) to open the file *`2d_install_Rpackages.R`*.
   - Run it as instructed inside.
@@ -75,11 +75,11 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
 *Why: Python is a generic programming language also used in data science.*
 *You'll install it in an isolated virtual environment that is used in either IDE.*
 
-- If you have a working version of Python, you can run  
-  `pip install numpy pandas matplotlib jupyter`  
+- If you have a working version of Python, you can run\
+  `pip install numpy pandas matplotlib jupyter`\
   and skip steps 3a+3b.
 - <mark>Step 3a</mark>: remove old python versions:
-  - If not needed for other work, ask [claude.ai](https://claude.ai/): 
+  - If not needed for other work, ask [claude.ai](https://claude.ai/):
     *give me step by step instructions to find and remove all python installations and environments on my OS for a clean slate.*
 - <mark>Step 3b</mark>: install Python + modules with `uv`:
   - In RStudio, open the file *`3b_install_python.R`* and run it as instructed inside.
@@ -95,16 +95,16 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
   - Install [VScode](https://code.visualstudio.com/Download) and open it.
   - Add it to the taskbar/dock if wanted.
   - *Do not open or run any `.py` file yet! VScode would auto-pick a (wrong) Python interpreter (set in step 4b).*
-  - Open the Explorer Tab with `CTRL` + `SHIFT` + `E`, open the main course folder from step 2a.
+  - Open the Explorer Tab with `CTRL` + `SHIFT` + `E`, open the main course folder *`FunProg`* from step 2a.
   - When prompted, click "trust".
-  - *(To signify you should be in the main course folder in VScode, `fpsetup/` is prepended to the script names from now on)*
+  - *(To signify you should be in the main course folder `FunProg` in VScode, `fpsetup/` is prepended to the script names during setup)*
 - <mark>Step 4b</mark>: change VScode settings:
   - In **RStudio** (to avoid circular dependencies), open and run the file *`4b_setup_vscode.R`*.
 - <mark>Step 4c</mark>: check Python scripts in VScode:
   - In VScode, open and run the file *`fpsetup/4c_check_python_vscode.py`*.
 - <mark>Step 4d</mark>: *optional*: customize keyboard shortcuts:
   - Press `CTRL` + `K` + `S` (or click the cog wheel at the bottom left).
-  - Set each wanted shortcut, then deal with duplications later if ever needed 
+  - Set each wanted shortcut, then deal with duplications later if ever needed
     (rightclick -> "show same keybindings", remove the interfering one).
   - *The suggestions follow the RStudio defaults.*
   - *Search for the action with an abbreviation like "python run" or "toggle comment":*
@@ -144,10 +144,10 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
   - In your browser, set the downloading files option to always ask for the location.
     This will also help you have a clean PC instead of a huge messy "Downloads" folder.
   - *Only for Windows OS; can be skipped for the course, but might be needed later in real life:*
-    - Install [RTools](https://cran.r-project.org/bin/windows/Rtools/) 
+    - Install [RTools](https://cran.r-project.org/bin/windows/Rtools/)
   directly at e.g. `C:/rtools45` (compiler paths may not have spaces).
   - *Only for MacOS in the Safari browser, to disable automatic unzipping:*
-    - Go to Safari -> Settings -> General and uncheck "Open safe files after downloading"
+    - Go to Safari -> Settings -> General and uncheck "Open safe files after downloading".
 - <mark>Step 6b</mark>: install + configure scoring package:
   - In RStudio, open *`6b_setup_scoring.R`* and run it as instructed inside.
 - <mark>Step 6c</mark>: *note for later*: working on exercises:
@@ -169,16 +169,17 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
 *Why: a few small settings will improve your file folder experience.*
 *Feedback helps improve this guide for future students.*
 
-- <mark>Step 7a</mark>: change OS file browser settings: 
+- <mark>Step 7a</mark>: change OS file browser settings:
   - In case you do still use your OS file browser sometimes:
-    - on Windows: in the File explorer, click the "View" tab, then "Show" and check the boxes for "File name extensions" and "Hidden items"
-    - on Mac: in any Finder folder, press `CMD` + `Shift` + `.` to show hidden files
-- <mark>Step 7b</mark>: send feedback: 
+    - on Windows: in the File explorer, click the "View" tab,
+      then "Show" and check the boxes for "File name extensions" and "Hidden items".
+    - on Mac: in any Finder folder, press `CMD` + `Shift` + `.` to show hidden files.
+- <mark>Step 7b</mark>: send feedback:
   - Note the current time and send the setup duration to Berry.
   - Also note issues you had, so common ones can be avoided with better instructions.
   - Suggest improvements to this guide if you have any :)
 
-You made it through! 🎉  
-Now you're set up for the rest of the course - and beyond!  
+You made it through! 🎉\
+Now you're set up for the rest of the course - and beyond!
 
 Head to the [course](https://brry.github.io/course/) to get started with lesson i.2 on git and quarto.
