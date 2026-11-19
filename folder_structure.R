@@ -9,12 +9,12 @@ lines <- trimws(readLines(infile))
 lines <- lines[lines != ""]
 lines <- ifelse(lines == "etc", NA, lines)
 
-# Build the node table: one row per unique path; "etc" becomes "..." under its group
+# Build the node table: one row per unique path; "etc" becomes a grey entry under its group
 nodes <- list()
 group <- NULL
 for (l in lines) {
   if (is.na(l)) {
-    nodes[[length(nodes) + 1]] <- c(path = paste0(group, "/\u2026"), is_dir = FALSE)
+    nodes[[length(nodes) + 1]] <- c(path = paste0(group, "/etc"), is_dir = FALSE)
     next
   }
   parts <- strsplit(sub("/$", "", l), "/")[[1]]
@@ -36,7 +36,7 @@ d$label  <- sub(".*/", "", d$path)
 d$depth  <- lengths(regmatches(d$path, gregexpr("/", d$path)))
 d$y      <- -seq_len(nrow(d))
 d$ext    <- ifelse(d$is_dir, "folder", tolower(tools::file_ext(d$label)))
-d$type <- ifelse(d$label == "\u2026", "more",
+d$type <- ifelse(d$label == "etc", "more",
           ifelse(d$is_dir, "folder",
           ifelse(d$ext %in% c("py", "r", "qmd", "rproj", "sh", "png"), d$ext, "other")))
 d$type <- factor(d$type, c("folder", "py", "r", "rproj", "qmd", "sh", "png", "other", "more"))
@@ -60,7 +60,7 @@ names(cols) <- c("folder", "py", "r", "rproj", "qmd", "sh", "png", "other", "mor
 
 # Approximate monospace char width in inches: 0.6 * font size (pt)
 char_in <- 0.6 * fsize * 2.845 / 72
-xmax <- max(d$x + nchar(d$label) * char_in) + 0.35
+xmax <- max(d$x + nchar(d$label) * char_in) + 0.1
 row_in <- 0.27
 
 p <- ggplot(d) +
@@ -68,17 +68,19 @@ p <- ggplot(d) +
                colour = "grey70") +
   geom_segment(data = kids, aes(x = px, xend = x - 0.03, y = y, yend = y),
                colour = "grey70") +
-  geom_label(aes(x = x, y = y, label = label, fill = type,
-                 fontface = ifelse(is_dir, "bold", "plain")),
-             hjust = 0, text.colour = "grey10", border.colour = NA, family = "mono", size = fsize,
-             label.size = 0, label.r = unit(0.2, "lines"),
-             label.padding = unit(0.15, "lines"), show.legend = FALSE) +
+  # Boxes are drawn separately so they extend behind underscores
+  geom_rect(aes(xmin = x - 0.05, xmax = x + nchar(label) * char_in + 0.05,
+                ymin = y - 0.47, ymax = y + 0.47, fill = type), show.legend = FALSE) +
+  geom_text(aes(x = x, y = y + 0.07, label = label,
+                fontface = ifelse(is_dir, "bold", "plain")),
+            hjust = 0, colour = "grey10", family = "mono", size = fsize) +
   scale_fill_manual(values = cols) +
-  scale_x_continuous(limits = c(0, xmax), expand = expansion(0)) +
-  scale_y_continuous(expand = expansion(add = 0.5)) +
+  # x units are inches: panel fills the whole png (no plot margin)
+  coord_cartesian(xlim = c(-0.1, xmax + 0.1),
+                  ylim = c(min(d$y) - 0.7, max(d$y) + 0.7), expand = FALSE) +
   theme_void() +
   theme(plot.background = element_rect(fill = "white", colour = NA),
-        plot.margin = margin(10, 10, 10, 10))
+        plot.margin = margin(0, 0, 0, 0))
 
-ggsave(outfile, p, width = xmax + 0.2, height = row_in * (nrow(d) + 1.2) + 0.2, dpi = 200)
-berryFunctions::openFile(outfile)
+ggsave(outfile, p, width = xmax + 0.2, height = row_in * (nrow(d) + 0.4), dpi = 200)
+# berryFunctions::openFile(outfile)
