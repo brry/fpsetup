@@ -102,22 +102,8 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
   - In **RStudio** (to avoid circular dependencies), open and run the file *`4b_setup_vscode.R`*.
 - <mark>Step 4c</mark>: check Python scripts in VScode:
   - In VScode, open and run the file *`fpsetup/4c_check_python_vscode.py`*.
-- <mark>Step 4d</mark>: *optional*: customize keyboard shortcuts:
-  - Press `CTRL` + `K` + `S` (or click the cog wheel at the bottom left).
-  - Set each wanted shortcut, then deal with duplications later if ever needed
-    (rightclick -> "show same keybindings", remove the interfering one).
-  - *The suggestions follow the RStudio defaults.*
-  - *Search for the action with an abbreviation like "python run" or "toggle comment":*
-
-| Action | Shortcut |
-|--------|----------|
-| Python: Run Selection/Line in Python Terminal | `CTRL` + `ENTER` |
-| Python: Run Python File in Terminal | `CTRL` + `SHIFT` + `S` |
-| Toggle Line Comment  *and*<br>Toggle Block Comment | `CTRL` + `SHIFT` + `C` |
-| Delete Line | `CTRL` + `D` |
-| Duplicate Selection | `CTRL` + `SHIFT` + `D` |
-| Tasks: Run Task score (from step 4b) | change if wanted |
-
+- <mark>Step 4d</mark>: customize keyboard shortcuts:
+  - In **RStudio**, open and run the file *`4d_setup_keybindings.R`* as instructed inside.
 - <mark>Step 4e</mark>: *note on MacOS*: re-open last workspace after closing:
   - Close VScode with `CMD` + `Q` instead of the red X to preserve the opened session.
   - If you did close the window, press `CMD` + `R` and pick the recent workspace.
