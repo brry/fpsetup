@@ -13,9 +13,10 @@ It's a bit much at once (most students report needing 2-4 hours), but it will be
 
 *Note: update __existing__ installations of the IDEs!*\
 *Tip: Mousewheel click or CTRL/CMD + click opens a __link in a new tab__.*\
+*Tip: keep this page open in a small browser window.*\
 *On __Linux__? Usually follow the MacOS instructions.*\
 *Here for __R only__? Skip step 3 and 4.*\
-*Get __stuck__? I'll help in the first support and tutorial sessions :)*
+*Get __stuck__? I'll help in the sessions / via email or video call :)*
 
 Any improvements to this guide are very welcome!\
 You'll receive bonus points for the [course grade](https://brry.github.io/course/grading.html#course-improvements).
