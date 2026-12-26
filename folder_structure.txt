@@ -6,14 +6,22 @@ FP26/FP26.Rproj
 FP26/index.qmd
 etc
 
+slides/FP_infrastructure.pdf
+slides/PyCourse.pdf
+slides/Rcourse.pdf
+
+refcards/python_berry_notes.pdf
+refcards/r_short_stein_refcard.pdf
+etc
+
+---- 
+
 ex_r/ex_r.Rproj
 ex_r/FP_R00_Exercises/
 ex_r/FP_R12_Syntax/r12_Syntax1.R
 ex_r/FP_R12_Syntax/etc
 ex_r/FP_R13_Help/
 etc
-
----- 
 
 ex_py/key_score.py
 ex_py/unzip_exercises.py

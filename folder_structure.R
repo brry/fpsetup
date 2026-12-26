@@ -46,6 +46,11 @@ d$label  <- sub(".*/", "", d$path)
 d$depth  <- lengths(regmatches(d$path, gregexpr("/", d$path)))
 # Row within each column; row 1 is the root row
 d$y      <- -(ave(seq_len(nrow(d)), d$col, FUN = seq_along) + 1)
+# Hardcoded extra gap: "slides" has no "etc" line, so refcards sits too
+# close beneath it; nudge refcards (and everything below it) down a bit.
+is_below_slides <- d$col == 1 &
+  d$y <= d$y[d$path == "FunProg/refcards"]
+d$y[is_below_slides] <- d$y[is_below_slides] - 0.4
 d$ext    <- ifelse(d$is_dir, "folder", tolower(tools::file_ext(d$label)))
 d$type <- ifelse(d$label == "etc", "more",
           ifelse(d$is_dir, "folder",

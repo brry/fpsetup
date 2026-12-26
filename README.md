@@ -136,6 +136,7 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
     - Go to Safari -> Settings -> General and uncheck "Open safe files after downloading".
 - <mark>Step 6b</mark>: install + configure scoring package:
   - In RStudio, open *`6b_setup_scoring.R`* and run it as instructed inside.
+  - This also creates the folders `refcards/` and `slides/` ([latest versions online](https://www.dropbox.com/scl/fo/h8j6ckpeaqlfq5nbbcrok/ACzRP2qmnHjAxgFZMaqoz5I?rlkey=u6tknfg3szpqy3rshxnlxn6l2&dl=0)).
 - <mark>Step 6c</mark>: *note for later*: working on exercises:
   - The setup used the main course folder (VScode) and the `fpsetup` project (RStudio).
   - For the exercises, switch to the dedicated folders:

@@ -25,13 +25,23 @@ remotes::install_github("openHPI/codeoceanR")
 browseURL("https://github.com/openHPI/codeoceanR#issues")
 
 
-# 4: create Rproject file in the R exercise folder:
+# 4: create folders + content:
+# ex_r/
 if(basename(getwd()) != "fpsetup") stop(
   "Please run this script from your main_course_folder/fpsetup/.\n->",
   "Make sure you're in the fpsetup project from step 2d.")
 dir.create("../ex_r", showWarnings=FALSE)
 cat("Version: 1.0\n\nRestoreWorkspace: No\nSaveWorkspace: No\nEncoding: UTF-8", 
 	file="../ex_r/ex_r.Rproj", sep="")
+
+# refcards/
+file.copy("refcards", "..", recursive=TRUE)
+
+# slides/
+download.file("https://www.dropbox.com/scl/fo/h8j6ckpeaqlfq5nbbcrok/ACzRP2qmnHjAxgFZMaqoz5I?rlkey=u6tknfg3szpqy3rshxnlxn6l2&dl=1",
+              "../slides.zip", mode="wb")
+unzip("../slides.zip", exdir="../slides")
+unlink("../slides.zip")
 
 
 # 5: set keyboard shortcut in Rstudio:
