@@ -11,12 +11,12 @@ We want to
 so you have a lot of software to install.\
 It's a bit much at once (most students report needing 2-4 hours), but it will be worth it!
 
-*Note: update __existing__ installations of the IDEs!*\
-*Tip: Mousewheel click or CTRL/CMD + click opens a __link in a new tab__.*\
+*Tip: Mousewheel click or `CTRL`/`CMD` + click opens a __link in a new tab__.*\
 *Tip: keep this page open in a small browser window.*\
 *On __Linux__? Usually follow the MacOS instructions.*\
 *Here for __R only__? Skip step 3 and 4.*\
-*Get __stuck__? I'll help in the sessions / via email or video call :)*
+*Get __stuck__? I'll help in the sessions / via email or video call :)*\
+*IDE installed already? __Update__ it!!*
 
 Any improvements to this guide are very welcome!\
 You'll receive bonus points for the [course grade](https://brry.github.io/course/grading.html#course-improvements).
@@ -53,8 +53,7 @@ Jump to [R](#r), [Git](#git), [Python](#python), [VScode](#vscode), [Quarto](#qu
   - In a sensible (easy to reach) location on your computer, create a folder for this course.
   - Use a short expressive name without spaces! (e.g. *`C:/HPI/FunProg`*).
     The path will be printed in the Python exercises a lot, so short is good!
-  - This will over time contain the folders *`fpsetup`* and *`FP26`*, the
-    exercise folders *`ex_py`* and *`ex_r`*, along with other course material you want to save.
+  - This will over time contain the folders as shown in step [7c](#misc).
   - You do not need your OS file explorer anymore - use the file panel in your IDE!
 - <mark>Step 2b</mark>: install git for version control:
   - Install [git](https://brry.github.io/course/git.html), including the SSH key setup.\
