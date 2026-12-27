@@ -7,6 +7,18 @@
 
 if(!requireNamespace("pacman", quietly=TRUE)) install.packages("pacman")
 pacman::p_load("reticulate", "rmarkdown", "berryFunctions", "rdwd", "remotes", 
-			   "pkgbuild", "readr")
+			   "pkgbuild", "readr", "jsonlite")
+
+# Check RStudio version:
+if(requireNamespace("rstudioapi", quietly=TRUE)) {
+  rsv <- rstudioapi::versionInfo()$version
+  latest <- tryCatch({
+    v <- readLines("https://download2.rstudio.org/current.ver", warn=FALSE)
+    sub("\\+.*$", "", v) # strip the "+build" (and possibly ".proX") suffix
+    }, error=function(e) "2026.11.0")
+  if(rsv < latest) message(
+    "NOTE: your RStudio (", rsv, ") is older than the current release (", latest, ").\n",
+    "Consider updating: Help -> Check for RStudio Updates.")
+}
 
 message("Package installation successful :). Keep RStudio opened. Continue in step 3.")
